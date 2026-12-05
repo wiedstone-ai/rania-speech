@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rania's Road to Pendopo — 3-Day English Speech Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-card: #ffffff;
+      --bg-soft: #f1f5f9;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-subtle: #64748b;
+      --emerald: #059669;
+      --emerald-dark: #047857;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --navy: #1e3a8a;
+      --navy-soft: #eff6ff;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --red: #dc2626;
+      --red-soft: #fef2f2;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 4px 16px rgba(15, 23, 42, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', 'Segoe UI', Roboto, sans-serif;
+      font-variant-numeric: tabular-nums;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    .topbar {
+      background: linear-gradient(135deg, #ffffff 0%, #ecfdf5 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 24px;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-badge {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--emerald), var(--navy));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .brand p {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .header-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+    }
+
+    .pill.emerald {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      color: var(--emerald-dark);
+    }
+
+    .pill.amber {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: var(--amber);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 20px 60px;
+    }
+
+    /* Day Navigation Tabs */
+    .day-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .day-tab {
+      background: var(--bg-card);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .day-tab:hover {
+      border-color: var(--emerald);
+      transform: translateY(-1px);
+    }
+
+    .day-tab.active {
+      border-color: var(--emerald);
+      background: linear-gradient(135deg, #ffffff 0%, var(--emerald-soft) 100%);
+      box-shadow: var(--shadow-md);
+    }
+
+    .day-tab .day-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--emerald-dark);
+    }
+
+    .day-tab .day-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
+    .day-tab .day-sub {
+      font-size: 12px;
+      color: var(--text-subtle);
+      margin-top: 2px;
+    }
+
+    .day-check {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: transparent;
+      flex-shrink: 0;
+      background: #ffffff;
+    }
+
+    .day-check.done {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+    }
+
+    /* Panels */
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 18px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .card-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text-main);
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--bg-soft);
+    }
+
+    .btn-primary {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--emerald-dark);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-navy:hover {
+      opacity: 0.92;
+    }
+
+    .btn-danger {
+      background: var(--red);
+      border-color: var(--red);
+      color: #ffffff;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 8px;
+    }
+
+    /* Day 1: Script & Vocab */
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .vocab-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .vocab-chip {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .vocab-chip:hover {
+      border-color: var(--emerald);
+      background: var(--emerald-soft);
+    }
+
+    .vocab-word {
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .vocab-ipa {
+      font-size: 12px;
+      color: var(--text-subtle);
+    }
+
+    .vocab-id {
+      font-size: 12px;
+      color: var(--emerald-dark);
+      font-weight: 600;
+    }
+
+    .script-section {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #ffffff;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .section-tag {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--emerald-dark);
+      background: var(--emerald-soft);
+      padding: 4px 10px;
+      border-radius: 8px;
+    }
+
+    .para-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      padding: 12px 0;
+      border-top: 1px dashed var(--border);
+    }
+
+    .para-row:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .para-row.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    .para-en {
+      font-size: 16px;
+      line-height: 1.75;
+      color: var(--text-main);
+    }
+
+    .para-id {
+      font-size: 14.5px;
+      line-height: 1.7;
+      color: var(--text-muted);
+      background: var(--bg-page);
+      padding: 10px 14px;
+      border-radius: 10px;
+      border-left: 3px solid var(--emerald-border);
+    }
+
+    .cue-inline {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--amber);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      padding: 1px 7px;
+      border-radius: 6px;
+      margin: 0 3px;
+      vertical-align: middle;
+    }
+
+    .stress {
+      background: #fef08a;
+      padding: 0 3px;
+      border-radius: 4px;
+      font-weight: 700;
+    }
+
+    .hide-cues .cue-inline {
+      display: none;
+    }
+
+    .hide-cues .stress {
+      background: transparent;
+      padding: 0;
+      font-weight: inherit;
+    }
+
+    .hide-id .para-id {
+      display: none;
+    }
+
+    /* Day 2: Teleprompter & Recorder */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 18px;
+    }
+
+    .teleprompter-box {
+      background: #ffffff;
+      border: 2px solid var(--navy);
+      border-radius: 14px;
+      height: 410px;
+      overflow-y: auto;
+      padding: 28px 26px;
+      scroll-behavior: auto;
+      position: relative;
+    }
+
+    .teleprompter-text {
+      font-size: 24px;
+      line-height: 1.85;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .teleprompter-text p {
+      margin-bottom: 22px;
+    }
+
+    .timer-display {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    .slider-group {
+      margin: 12px 0;
+    }
+
+    .slider-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+
+    .recorder-box {
+      background: var(--bg-soft);
+      border-radius: 12px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+
+    .recording-item {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 10px;
+    }
+
+    .recording-item audio {
+      width: 100%;
+      margin-top: 6px;
+      height: 36px;
+    }
+
+    /* Day 3: Stage Mode, Webcam, Q&A & Scorecard */
+    .stage-timer-card {
+      text-align: center;
+      padding: 28px 20px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 2px solid var(--border);
+    }
+
+    .stage-clock {
+      font-size: 68px;
+      font-weight: 800;
+      line-height: 1.05;
+      margin: 10px 0;
+      color: var(--emerald-dark);
+    }
+
+    .stage-clock.warn {
+      color: var(--amber);
+    }
+
+    .stage-clock.over {
+      color: var(--red);
+    }
+
+    .webcam-wrap {
+      background: #0f172a;
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #cbd5e1;
+      font-size: 13px;
+      position: relative;
+    }
+
+    .webcam-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scaleX(-1);
+    }
+
+    .cue-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .cue-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+
+    .cue-card h4 {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--emerald-dark);
+      margin-bottom: 4px;
+    }
+
+    .cue-card ul {
+      padding-left: 16px;
+      font-size: 12.5px;
+      color: var(--text-main);
+    }
+
+    .qa-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      background: #ffffff;
+    }
+
+    .qa-q {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--navy);
+      margin-bottom: 4px;
+    }
+
+    .qa-id {
+      font-size: 12.5px;
+      color: var(--text-subtle);
+      margin-bottom: 8px;
+    }
+
+    .qa-prep {
+      display: none;
+      background: var(--emerald-soft);
+      border: 1px solid var(--emerald-border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-top: 8px;
+    }
+
+    .qa-prep.open {
+      display: block;
+    }
+
+    .score-total {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--emerald-dark);
+    }
+
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 13.5px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      resize: vertical;
+      min-height: 80px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 900px) {
+      .day-tabs {
+        grid-template-columns: 1fr;
+      }
+      .para-row {
+        grid-template-columns: 1fr;
+      }
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      .stage-clock {
+        font-size: 50px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">RV</div>
+        <div>
+          <h1>Rania's Road to Pendopo — 3-Day Speech Studio</h1>
+          <p>Rania Virgie Pranoto (Kelas 9, SMP Negeri 3 Bae Kudus) • Youth Anti-Corruption Fest 2026</p>
+        </div>
+      </div>
+      <div class="header-meta">
+        <span class="pill emerald">Target Durasi: 04:00</span>
+        <span class="pill amber">Lomba: Rabu, 9 Des 2026</span>
+        <button class="btn btn-sm" onclick="toggleJuknis()">Catatan Juknis</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Editable Juknis Quick Panel -->
+    <div id="juknisBox" class="card" style="display:none; border-color: var(--amber-border); background: var(--amber-soft);">
+      <div class="card-header" style="border-bottom-color: var(--amber-border);">
+        <div>
+          <div class="card-title">Catatan Aturan Resmi Juknis (Tersimpan Otomatis)</div>
+          <div class="card-subtitle">Isi poin penting begitu Juknis dari Kejaksaan Negeri Kudus / Disdikpora terbit.</div>
+        </div>
+        <button class="btn btn-sm" onclick="toggleJuknis()">Tutup</button>
+      </div>
+      <textarea id="juknisInput" placeholder="Contoh: Durasi maksimal 5 menit, tanpa teks (hafalan), seragam OSIS/batik sekolah, wajib hadir pukul 07.30 WIB di Pendopo..."></textarea>
+    </div>
+
+    <!-- 3-Day Tabs -->
+    <div class="day-tabs">
+      <button class="day-tab active" onclick="switchDay(1)">
+        <div>
+          <div class="day-label">Hari 1 • Foundation</div>
+          <div class="day-title">Makna, Kosakata & Pelafalan</div>
+          <div class="day-sub">Bilingual reader, audio TTS & kata sulit</div>
+        </div>
+        <div class="day-check" id="check-1" onclick="event.stopPropagation(); toggleDone(1)" title="Tandai selesai">✓</div>
+      </button>
+
+      <button class="day-tab" onclick="switchDay(2)">
+        <div>
+          <div class="day-label">Hari 2 • Delivery</div>
+          <div class="day-title">Teleprompter 4:00 & Rekam Suara</div>
+          <div class="day-sub">Latihan tempo, intonasi & evaluasi diri</div>
+        </div>
+        <div class="day-check" id="check-2" onclick="event.stopPropagation(); toggleDone(2)" title="Tandai selesai">✓</div>
+      </button>
+
+      <button class="day-tab" onclick="switchDay(3)">
+        <div>
+          <div class="day-label">Hari 3 • Stage Ready</div>
+          <div class="day-title">Simulasi Panggung, Q&A & Skor</div>
+          <div class="day-sub">Timer panggung, webcam mirror & rubrik</div>
+        </div>
+        <div class="day-check" id="check-3" onclick="event.stopPropagation(); toggleDone(3)" title="Tandai selesai">✓</div>
+      </button>
+    </div>
+
+    <!-- ================= DAY 1 ================= -->
+    <section id="panel-1" class="tab-panel active">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Bank Kata Kunci & Pelafalan (Klik untuk Mendengar)</div>
+            <div class="card-subtitle">Latih pelafalan kata-kata penting ini sebelum membaca keseluruhan naskah.</div>
+          </div>
+          <div class="controls-row">
+            <label style="font-size:12.5px; font-weight:700; color:var(--text-muted);">
+              Kecepatan Suara:
+              <select id="ttsRate" style="padding:5px 8px; border-radius:8px; border:1px solid var(--border); font-family:inherit; margin-left:4px;">
+                <option value="0.82">Lambat (0.82x)</option>
+                <option value="0.95" selected>Normal Jelas (0.95x)</option>
+                <option value="1.05">Agak Cepat (1.05x)</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="vocab-grid" id="vocabGrid"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">Naskah Bilingual Final (Inggris & Terjemahan Indonesia)</div>
+            <div class="card-subtitle">Klik tombol "Dengar" di tiap bagian untuk menyimak intonasi dan jeda.</div>
+          </div>
+          <div class="controls-row">
+            <button class="btn btn-sm" id="btnToggleId" onclick="toggleIdColumn()">Sembunyikan Indonesia</button>
+            <button class="btn btn-sm" id="btnToggleCues" onclick="toggleCues()">Sembunyikan Penanda Jeda</button>
+            <button class="btn btn-sm btn-primary" onclick="speakAll()">Putar Semua Naskah</button>
+            <button class="btn btn-sm" onclick="stopSpeech()">Stop Audio</button>
+          </div>
+        </div>
+        <div id="scriptContainer"></div>
+      </div>
+    </section>
+
+    <!-- ================= DAY 2 ================= -->
+    <section id="panel-2" class="tab-panel">
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Smart Teleprompter (Target 04:00)</div>
+              <div class="card-subtitle">Ikuti teks berjalan dengan suara lantang, jelas, dan tenang.</div>
+            </div>
+            <div class="controls-row">
+              <button class="btn btn-sm btn-primary" id="tpPlayBtn" onclick="toggleTeleprompter()">Mulai Jalan</button>
+              <button class="btn btn-sm" onclick="resetTeleprompter()">Reset ke Awal</button>
+            </div>
+          </div>
+
+          <div class="controls-row" style="margin-bottom: 12px;">
+            <span style="font-size:12px; font-weight:700; color:var(--text-subtle);">Lompat ke Bagian:</span>
+            <button class="btn btn-sm" onclick="jumpToSection(0)">1. Opening</button>
+            <button class="btn btn-sm" onclick="jumpToSection(1)">2. Masalah</button>
+            <button class="btn btn-sm" onclick="jumpToSection(2)">3. Kejujuran</button>
+            <button class="btn btn-sm" onclick="jumpToSection(3)">4. Aksi Pelajar</button>
+            <button class="btn btn-sm" onclick="jumpToSection(4)">5. Closing</button>
+          </div>
+
+          <div class="teleprompter-box" id="tpBox">
+            <div class="teleprompter-text" id="tpText"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Kontrol Tempo & Timer</div>
+            </div>
+            <div style="text-align:center; padding: 6px 0 12px;">
+              <div class="timer-display" id="tpTimer">00:00</div>
+              <div style="font-size:12.5px; color:var(--text-subtle); font-weight:600;">Target Ideal: 03:55 – 04:05</div>
+            </div>
+
+            <div class="slider-group">
+              <label>
+                <span>Kecepatan Gulir</span>
+                <span id="speedVal">26 px/dtk</span>
+              </label>
+              <input type="range" id="tpSpeed" min="12" max="55" value="26" oninput="updateTpSpeed()" />
+            </div>
+
+            <div class="slider-group">
+              <label>
+                <span>Ukuran Huruf</span>
+                <span id="fontVal">24 px</span>
+              </label>
+              <input type="range" id="tpFontSize" min="18" max="34" value="24" oninput="updateTpFont()" />
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Perekam Suara Latihan</div>
+                <div class="card-subtitle">Rekam suara Rania lalu dengarkan ulang untuk evaluasi.</div>
+              </div>
+            </div>
+            <div class="controls-row">
+              <button class="btn btn-primary" id="recStartBtn" onclick="startRecording()">Mulai Rekam</button>
+              <button class="btn btn-danger" id="recStopBtn" onclick="stopRecording()" disabled>Stop Rekam</button>
+              <span id="recStatus" style="font-size:12.5px; font-weight:700; color:var(--text-muted);">Siap merekam</span>
+            </div>
+            <div id="recordingsList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DAY 3 ================= -->
+    <section id="panel-3" class="tab-panel">
+      <div class="grid-2">
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Simulasi Panggung Pendopo (Mode Lomba)</div>
+                <div class="card-subtitle">Latih pidato tanpa membaca naskah penuh. Fokus pada kontak mata dan gestur.</div>
+              </div>
+            </div>
+
+            <div class="stage-timer-card">
+              <div class="pill emerald" id="stageStatusPill">SIAP MULAI • TARGET 04:00</div>
+              <div class="stage-clock" id="stageClock">04:00</div>
+              <div class="controls-row" style="justify-content:center; margin-top: 12px;">
+                <button class="btn btn-primary" id="stageBtn" onclick="toggleStageTimer()">Mulai Pidato</button>
+                <button class="btn" onclick="resetStageTimer()">Reset 04:00</button>
+              </div>
+            </div>
+
+            <h3 style="font-size:14px; font-weight:800; margin-top:18px; color:var(--text-main);">Kartu Ingatan Cepat (Cue Points)</h3>
+            <div class="cue-cards-grid">
+              <div class="cue-card">
+                <h4>1. Opening (00:00–00:40)</h4>
+                <ul>
+                  <li>Salam & sapaan resmi</li>
+                  <li>Perkenalan Rania (SMPN 3 Bae) — <em>anti-corruption in protecting our nature</em></li>
+                  <li>Hook: sungai kotor, hutan hilang, banjir -> silent enemy: <strong>CORRUPTION!</strong></li>
+                </ul>
+              </div>
+              <div class="cue-card">
+                <h4>2. Masalah & Kejujuran (00:40–01:55)</h4>
+                <ul>
+                  <li>Steals our right to live better life</li>
+                  <li><strong>We can see:</strong> industrial plants, trash in rivers, cars pollute air -> global warming</li>
+                  <li><strong>It is not enough</strong> if we don't act -> be honest to ourselves!</li>
+                  <li><em>Honest and responsible as well</em></li>
+                </ul>
+              </div>
+              <div class="cue-card">
+                <h4>3. Aksi Pelajar (01:55–03:25)</h4>
+                <ul>
+                  <li><strong>First, stop corruption:</strong> stop cheating, homework diligently, grades/money, class money, return lost items</li>
+                  <li><strong>Second, love the nature:</strong> water bottles, sort organic & inorganic, save water & electricity, plant trees</li>
+                </ul>
+              </div>
+              <div class="cue-card">
+                <h4>4. Closing (03:25–04:00)</h4>
+                <ul>
+                  <li>Do the right thing when no one is watching</li>
+                  <li><em>Start with ourselves, small steps, today</em></li>
+                  <li><em>In conclusion, let us be honest and love the nature!</em></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Latihan Tanya Jawab Juri (Q&A Flashcards)</div>
+                <div class="card-subtitle">Klik "Lihat Panduan Jawaban" untuk melatih jawaban cepat dengan pola PREP.</div>
+              </div>
+            </div>
+            <div id="qaContainer"></div>
+          </div>
+        </div>
+
+        <div>
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Cermin Virtual (Webcam)</div>
+                <div class="card-subtitle">Cek postur berdiri, senyum, dan gerakan tangan.</div>
+              </div>
+              <div class="controls-row">
+                <button class="btn btn-sm btn-navy" id="camBtn" onclick="toggleWebcam()">Nyalakan Kamera</button>
+              </div>
+            </div>
+            <div class="webcam-wrap" id="webcamWrap">
+              <span id="camPlaceholder">Kamera belum aktif. Klik "Nyalakan Kamera" untuk melihat cermin latihan.</span>
+              <video id="webcamVideo" autoplay playsinline muted style="display:none;"></video>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Rubrik Penilaian Pelatih / Orang Tua</div>
+                <div class="card-subtitle">Skor tersimpan otomatis untuk memantau perkembangan Rania.</div>
+              </div>
+              <div class="score-total" id="totalScore">32 / 40</div>
+            </div>
+
+            <div class="slider-group">
+              <label><span>1. Pelafalan & Kejelasan (Pronunciation)</span><span id="sc1Val">8 / 10</span></label>
+              <input type="range" id="sc1" min="1" max="10" value="8" oninput="updateScore()" />
+            </div>
+            <div class="slider-group">
+              <label><span>2. Ekspresi & Kontak Mata (Delivery)</span><span id="sc2Val">8 / 10</span></label>
+              <input type="range" id="sc2" min="1" max="10" value="8" oninput="updateScore()" />
+            </div>
+            <div class="slider-group">
+              <label><span>3. Kelancaran & Intonasi (Fluency)</span><span id="sc3Val">8 / 10</span></label>
+              <input type="range" id="sc3" min="1" max="10" value="8" oninput="updateScore()" />
+            </div>
+            <div class="slider-group">
+              <label><span>4. Ketepatan Waktu 4 Menit (Timing)</span><span id="sc4Val">8 / 10</span></label>
+              <input type="range" id="sc4" min="1" max="10" value="8" oninput="updateScore()" />
+            </div>
+
+            <label style="display:block; font-size:13px; font-weight:700; color:var(--text-muted); margin-top:12px;">Catatan Evaluasi Latihan:</label>
+            <textarea id="coachNotes" placeholder="Misal: Bagian pembukaan sudah mantap, perjelas pelafalan 'neighborhoods' dan beri jeda lebih tenang sebelum penutup..."></textarea>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // ================= DATA NASKAH FINAL RANIA =================
+    const speechSections = [
+      {
+        id: 0,
+        title: "1. Opening, Introduction & Hook (00:00 – 00:40)",
+        paragraphs: [
+          {
+            en: "Assalamu’alaikum warahmatullahi wabarakatuh.",
+            enHtml: "Assalamu’alaikum warahmatullahi wabarakatuh.",
+            id: "Assalamu’alaikum warahmatullahi wabarakatuh."
+          },
+          {
+            en: "Good morning, ladies and gentlemen.",
+            enHtml: "Good morning, ladies and gentlemen.",
+            id: "Selamat pagi, hadirin sekalian."
+          },
+          {
+            en: "Honorable Judges, respected guests from the Kudus District Attorney Office and the Department of Education, dear teachers, and my fellow students.",
+            enHtml: "Honorable Judges, respected guests from the Kudus District Attorney Office and the Department of Education, dear teachers, and my fellow students. <span class='cue-inline'>Tatap juri & senyum</span>",
+            id: "Yang terhormat Dewan Juri, para tamu undangan dari Kejaksaan Negeri Kudus dan Dinas Pendidikan, Bapak Ibu guru yang terhormat, serta teman-teman pelajar sekalian."
+          },
+          {
+            en: "Allow me to introduce myself. My name is Rania Virgie Pranoto from the Third State Junior High School of Bae, Kudus. Let me present my speech about anti-corruption in protecting our nature.",
+            enHtml: "Allow me to introduce myself. My name is <span class='stress'>Rania Virgie Pranoto</span> from the Third State Junior High School of Bae, Kudus. Let me present my speech about <span class='stress'>anti-corruption in protecting our nature</span>. <span class='cue-inline'>Jeda 2 detik</span>",
+            id: "Izinkan saya memperkenalkan diri. Nama saya Rania Virgie Pranoto dari SMP Negeri 3 Bae, Kudus. Perkenankan saya menyampaikan pidato tentang antikorupsi dalam melindungi alam kita."
+          },
+          {
+            en: "When rivers turn dirty, forests disappear, and floods hit our neighborhoods, whom do we usually blame? The heavy rain? Or the trees? I believe, behind this destruction there is a silent enemy: that is CORRUPTION!",
+            enHtml: "When rivers turn dirty, forests disappear, and floods hit our neighborhoods, whom do we usually blame? The heavy rain? Or the trees? <span class='cue-inline'>Jeda 1 detik</span> I believe, behind this destruction there is a silent enemy: that is <span class='stress'>CORRUPTION!</span>",
+            id: "Ketika sungai berubah kotor, hutan menghilang, dan banjir melanda lingkungan kita, siapa yang biasanya kita salahkan? Hujan yang deras? Atau pohon-pohon? Saya percaya, di balik kerusakan ini ada musuh yang diam-diam bekerja: itulah KORUPSI!"
+          }
+        ]
+      },
+      {
+        id: 1,
+        title: "2. Corruption Steals Our Right to a Better Life (00:40 – 01:25)",
+        paragraphs: [
+          {
+            en: "Ladies and gentlemen,",
+            enHtml: "Ladies and gentlemen,",
+            id: "Hadirin sekalian,"
+          },
+          {
+            en: "Corruption does not only steal our money—it steals our right to live better life.",
+            enHtml: "Corruption does not only steal our money—it <span class='stress'>steals our right to live better life</span>. <span class='cue-inline'>Nada tegas</span>",
+            id: "Korupsi tidak hanya mencuri uang kita—korupsi mencuri hak kita untuk hidup lebih baik."
+          },
+          {
+            en: "We can see industrial plants cut down trees. We can see how people throw away their trash into the rivers. We can see how people drive cars that pollute the air. They know they do the wrong things day by day, but they are not honest to themselves. They lie to themselves, that what they do is harmful to the nature. They know, if they do it day by day, global warming is coming! But they still think they are good people! We know year by year our earth is becoming hotter and hotter, just like today.",
+            enHtml: "<span class='stress'>We can see</span> industrial plants cut down trees. <span class='stress'>We can see</span> how people throw away their trash into the rivers. <span class='stress'>We can see</span> how people drive cars that pollute the air. They know they do the wrong things day by day, but they are not honest to themselves. They lie to themselves, that what they do is harmful to the nature. They know, if they do it day by day, <span class='stress'>global warming is coming!</span> But they still think they are good people! We know year by year our earth is becoming hotter and hotter, just like today.",
+            id: "Kita bisa melihat pabrik-pabrik menebang pohon. Kita bisa melihat orang membuang sampah ke sungai. Kita bisa melihat orang mengendarai mobil yang mencemari udara. Mereka tahu mereka melakukan hal yang salah hari demi hari, tetapi mereka tidak jujur pada diri sendiri. Mereka membohongi diri sendiri bahwa apa yang mereka lakukan berbahaya bagi alam. Mereka tahu jika terus dilakukan, pemanasan global akan datang! Namun mereka tetap merasa sebagai orang baik! Kita tahu tahun demi tahun bumi kita semakin panas, persis seperti hari ini."
+          }
+        ]
+      },
+      {
+        id: 2,
+        title: "3. Be Honest to Ourselves & Responsible (01:25 – 02:00)",
+        paragraphs: [
+          {
+            en: "Honorable Judges,",
+            enHtml: "Honorable Judges,",
+            id: "Dewan Juri yang terhormat,"
+          },
+          {
+            en: "Planting thousands of trees will never be enough if industrial plants are still destroying our forests. It is not enough, if people still throw away their trash into the river. It is not enough if people still drive cars that pollute the air. We know it is wrong, but we don’t do anything about it. We have to be honest to ourselves! Nature can only survive when we are honest and responsible as well.",
+            enHtml: "Planting thousands of trees will never be enough if industrial plants are still destroying our forests. <span class='stress'>It is not enough</span>, if people still throw away their trash into the river. <span class='stress'>It is not enough</span> if people still drive cars that pollute the air. We know it is wrong, but we don’t do anything about it. <span class='stress'>We have to be honest to ourselves!</span> <span class='cue-inline'>Jeda 1 detik</span> Nature can only survive when we are <span class='stress'>honest and responsible</span> as well.",
+            id: "Menanam ribuan pohon tidak akan pernah cukup jika pabrik masih merusak hutan kita. Tidak cukup jika orang masih membuang sampah ke sungai. Tidak cukup jika orang masih mengendarai mobil yang mencemari udara. Kita tahu itu salah, tetapi kita tidak berbuat apa-apa. Kita harus jujur pada diri sendiri! Alam hanya bisa bertahan jika kita jujur dan juga bertanggung jawab."
+          }
+        ]
+      },
+      {
+        id: 3,
+        title: "4. Real Actions by Students (02:00 – 03:25)",
+        paragraphs: [
+          {
+            en: "Then, as a junior high school student, what real actions can we take right now?",
+            enHtml: "Then, as a junior high school student, what real actions can we take right now? <span class='cue-inline'>Gestur bertanya</span>",
+            id: "Lalu, sebagai pelajar SMP, tindakan nyata apa yang bisa kita lakukan sekarang juga?"
+          },
+          {
+            en: "First, stop corruption. Corruption is not only taking money without permission; it can be students who do cheating too. Corruptors do not appear over a single night; they grow from small habits. We can start by stop cheating on tests, doing our own homework diligently, and telling the truth. We have to stop cheating! We have to start being honest. We have to be honest about our grades, money, and anything. We also must be responsible when we manage class money. We also must return lost items to the owner!",
+            enHtml: "<span class='stress'>First, stop corruption.</span> Corruption is not only taking money without permission; it can be students who do cheating too. Corruptors do not appear over a single night; they grow from small habits. We can start by <span class='stress'>stop cheating on tests</span>, doing our own homework diligently, and <span class='stress'>telling the truth</span>. We have to stop cheating! We have to start being honest. We have to be honest about our grades, money, and anything. We also must be responsible when we manage class money. We also must return lost items to the owner!",
+            id: "Pertama, hentikan korupsi. Korupsi bukan hanya mengambil uang tanpa izin; menyontek oleh pelajar juga termasuk. Koruptor tidak muncul dalam satu malam; mereka tumbuh dari kebiasaan kecil. Kita bisa mulai dengan berhenti menyontek saat ujian, mengerjakan PR sendiri dengan tekun, dan berkata jujur. Kita harus berhenti menyontek! Kita harus mulai jujur—jujur tentang nilai, uang, dan apa pun. Kita juga harus bertanggung jawab saat mengelola uang kas kelas, serta mengembalikan barang hilang kepada pemiliknya!"
+          },
+          {
+            en: "Second, love the nature. We can start from ourselves. Bring our own water bottles to reduce plastic waste. Sort our trash between organic and inorganic waste. Save water and electricity; we can do it by turning off water tap tightly after we use it. Switch off light or fan when we leave our classroom. We can also plant trees at school and at home. There are a lot of things that we can do, to save the earth.",
+            enHtml: "<span class='stress'>Second, love the nature.</span> We can start from ourselves. <span class='stress'>Bring our own water bottles</span> to reduce plastic waste. <span class='stress'>Sort our trash</span> between organic and inorganic waste. <span class='stress'>Save water and electricity</span>; we can do it by turning off water tap tightly after we use it. Switch off light or fan when we leave our classroom. We can also <span class='stress'>plant trees</span> at school and at home. There are a lot of things that we can do, to save the earth.",
+            id: "Kedua, cintai alam. Kita bisa mulai dari diri sendiri. Bawa botol minum sendiri untuk mengurangi sampah plastik. Pilah sampah antara sampah organik dan anorganik. Hemat air dan listrik; kita bisa melakukannya dengan menutup keran rapat-rapat setelah digunakan, serta mematikan lampu atau kipas angin saat meninggalkan ruang kelas. Kita juga bisa menanam pohon di sekolah dan di rumah. Ada banyak hal yang bisa kita lakukan untuk menyelamatkan bumi."
+          }
+        ]
+      },
+      {
+        id: 4,
+        title: "5. Closing & Call to Action (03:25 – 04:00)",
+        paragraphs: [
+          {
+            en: "Dear audience,",
+            enHtml: "Dear audience,",
+            id: "Hadirin yang berbahagia,"
+          },
+          {
+            en: "We need to do the right thing, even when no one is watching. That is the real spirit of anti-corruption. I believe we still have the chance to save our country and our earth together!",
+            enHtml: "We need to <span class='stress'>do the right thing, even when no one is watching</span>. <span class='cue-inline'>Jeda 1 detik</span> That is the real spirit of anti-corruption. I believe we still have the chance to save our country and our earth together!",
+            id: "Kita perlu melakukan hal yang benar, meskipun tidak ada seorang pun yang mengawasi. Itulah semangat antikorupsi yang sesungguhnya. Saya percaya, kita masih punya kesempatan untuk menyelamatkan negeri dan bumi kita bersama-sama!"
+          },
+          {
+            en: "Let us start with ourselves, start with small steps, and start today.",
+            enHtml: "Let us start with ourselves, start with small steps, and start today.",
+            id: "Mari kita mulai dari diri sendiri, mulai dari langkah kecil, dan mulai hari ini."
+          },
+          {
+            en: "In conclusion, let us be honest and love the nature.",
+            enHtml: "In conclusion, <span class='cue-inline'>Suara mantap</span> <span class='stress'>let us be honest and love the nature.</span>",
+            id: "Sebagai penutup, mari kita bersikap jujur dan mencintai alam."
+          },
+          {
+            en: "I think that’s all from me. Thank you very much for listening.",
+            enHtml: "I think that’s all from me. Thank you very much for listening.",
+            id: "Saya rasa cukup sekian dari saya. Terima kasih banyak atas perhatiannya."
+          },
+          {
+            en: "Wassalamu’alaikum warahmatullahi wabarakatuh.",
+            enHtml: "Wassalamu’alaikum warahmatullahi wabarakatuh.",
+            id: "Wassalamu’alaikum warahmatullahi wabarakatuh."
+          }
+        ]
+      }
+    ];
+
+    const vocabList = [
+      { word: "neighborhoods", ipa: "/ˈneɪ.bər.hʊdz/", id: "lingkungan sekitar" },
+      { word: "corruption", ipa: "/kəˈrʌp.ʃən/", id: "korupsi" },
+      { word: "industrial", ipa: "/ɪnˈdʌs.tri.əl/", id: "industri / pabrik" },
+      { word: "pollute", ipa: "/pəˈluːt/", id: "mencemari" },
+      { word: "global warming", ipa: "/ˈɡloʊ.bəl ˈwɔːr.mɪŋ/", id: "pemanasan global" },
+      { word: "destroying", ipa: "/dɪˈstrɔɪ.ɪŋ/", id: "merusak" },
+      { word: "responsible", ipa: "/rɪˈspɒn.sə.bəl/", id: "bertanggung jawab" },
+      { word: "diligently", ipa: "/ˈdɪl.ɪ.dʒənt.li/", id: "dengan tekun" },
+      { word: "inorganic", ipa: "/ˌɪn.ɔːrˈɡæn.ɪk/", id: "anorganik" },
+      { word: "electricity", ipa: "/ɪˌlekˈtrɪs.ə.ti/", id: "listrik" },
+      { word: "conclusion", ipa: "/kənˈkluː.ʒən/", id: "kesimpulan" }
+    ];
+
+    const qaList = [
+      {
+        q: "Why do you connect cheating on exams with corruption?",
+        id: "Mengapa kamu menghubungkan menyontek saat ujian dengan korupsi?",
+        prep: "<strong>Point:</strong> Cheating is the earliest form of dishonesty.<br><strong>Reason:</strong> Both cheating and corruption mean taking an unfair advantage by breaking rules.<br><strong>Example:</strong> If a student gets used to cheating for grades, it becomes easier to break bigger rules later.<br><strong>Point:</strong> That is why anti-corruption starts from refusing to cheat."
+      },
+      {
+        q: "What is the biggest environmental problem around you, and how can students help?",
+        id: "Apa masalah lingkungan terbesar di sekitarmu, dan bagaimana pelajar bisa membantu?",
+        prep: "<strong>Point:</strong> Plastic waste and wasted water or electricity are daily issues we see at school.<br><strong>Reason:</strong> Small habits from hundreds of students create a huge impact.<br><strong>Example:</strong> Bringing our own water bottles and turning off classroom lights already cut waste every day.<br><strong>Point:</strong> Protecting nature starts with our daily discipline."
+      },
+      {
+        q: "What will you do if you see a close friend littering or cheating?",
+        id: "Apa yang akan kamu lakukan jika melihat teman dekat membuang sampah sembarangan atau menyontek?",
+        prep: "<strong>Point:</strong> I will remind them kindly and privately.<br><strong>Reason:</strong> True friendship means helping each other do the right thing, not covering up mistakes.<br><strong>Example:</strong> I can invite them to put the trash in the bin together or study together before the next test.<br><strong>Point:</strong> Honesty and care grow when we support each other positively."
+      },
+      {
+        q: "Why should young people care about natural resource corruption?",
+        id: "Mengapa anak muda harus peduli pada korupsi sumber daya alam?",
+        prep: "<strong>Point:</strong> Because we are the generation who will live with the consequences.<br><strong>Reason:</strong> If forests and rivers are destroyed today for quick profit, our future becomes unsafe.<br><strong>Example:</strong> Clean water shortages and floods affect students' health and education directly.<br><strong>Point:</strong> Caring for nature means protecting our own future."
+      }
+    ];
+
+    // ================= RENDER DAY 1 =================
+    function renderVocab() {
+      const grid = document.getElementById("vocabGrid");
+      grid.innerHTML = vocabList.map(v => `
+        <button class="vocab-chip" onclick="speakText('${v.word}')">
+          <span class="vocab-word">${v.word}</span>
+          <span class="vocab-ipa">${v.ipa}</span>
+          <span class="vocab-id">• ${v.id}</span>
+        </button>
+      `).join("");
+    }
+
+    function renderScript() {
+      const container = document.getElementById("scriptContainer");
+      container.innerHTML = speechSections.map(sec => `
+        <div class="script-section">
+          <div class="section-head">
+            <span class="section-tag">${sec.title}</span>
+            <button class="btn btn-sm" onclick="speakSection(${sec.id})">Dengar Bagian Ini</button>
+          </div>
+          ${sec.paragraphs.map(p => `
+            <div class="para-row">
+              <div class="para-en">${p.enHtml}</div>
+              <div class="para-id">${p.id}</div>
+            </div>
+          `).join("")}
+        </div>
+      `).join("");
+    }
+
+    function renderTeleprompter() {
+      const tp = document.getElementById("tpText");
+      tp.innerHTML = speechSections.map(sec => `
+        <div id="tp-sec-${sec.id}" style="margin-bottom: 28px;">
+          <div style="font-size:12px; font-weight:800; color:var(--emerald-dark); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:8px;">${sec.title}</div>
+          ${sec.paragraphs.map(p => `<p>${p.en}</p>`).join("")}
+        </div>
+      `).join("") + `<div style="height: 240px;"></div>`;
+    }
+
+    function renderQA() {
+      const container = document.getElementById("qaContainer");
+      container.innerHTML = qaList.map((item, idx) => `
+        <div class="qa-item">
+          <div class="qa-q">${idx + 1}. ${item.q}</div>
+          <div class="qa-id">${item.id}</div>
+          <div class="controls-row">
+            <button class="btn btn-sm" onclick="speakText(\`${item.q.replace(/'/g, "\\'")}\`)">Dengar Pertanyaan</button>
+            <button class="btn btn-sm btn-primary" onclick="toggleQA(${idx})">Lihat Panduan Jawaban (PREP)</button>
+          </div>
+          <div class="qa-prep" id="qa-prep-${idx}">${item.prep}</div>
+        </div>
+      `).join("");
+    }
+
+    function toggleQA(idx) {
+      document.getElementById(`qa-prep-${idx}`).classList.toggle("open");
+    }
+
+    // ================= TTS AUDIO =================
+    function speakText(text) {
+      if (!("speechSynthesis" in window)) {
+        alert("Browser ini belum mendukung fitur suara otomatis (Text-to-Speech).");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      utter.rate = parseFloat(document.getElementById("ttsRate").value || "0.95");
+      const voices = window.speechSynthesis.getVoices();
+      const enVoice = voices.find(v => v.lang.startsWith("en-US")) || voices.find(v => v.lang.startsWith("en"));
+      if (enVoice) utter.voice = enVoice;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function speakSection(secId) {
+      const sec = speechSections.find(s => s.id === secId);
+      if (!sec) return;
+      speakText(sec.paragraphs.map(p => p.en).join(" "));
+    }
+
+    function speakAll() {
+      const full = speechSections.map(s => s.paragraphs.map(p => p.en).join(" ")).join(" ");
+      speakText(full);
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    // ================= TOGGLES & TABS =================
+    let showId = true;
+    let showCues = true;
+
+    function toggleIdColumn() {
+      showId = !showId;
+      const container = document.getElementById("scriptContainer");
+      container.classList.toggle("hide-id", !showId);
+      document.querySelectorAll(".para-row").forEach(r => r.classList.toggle("single-col", !showId));
+      document.getElementById("btnToggleId").textContent = showId ? "Sembunyikan Indonesia" : "Tampilkan Indonesia";
+    }
+
+    function toggleCues() {
+      showCues = !showCues;
+      document.getElementById("scriptContainer").classList.toggle("hide-cues", !showCues);
+      document.getElementById("btnToggleCues").textContent = showCues ? "Sembunyikan Penanda Jeda" : "Tampilkan Penanda Jeda";
+    }
+
+    function switchDay(day) {
+      document.querySelectorAll(".day-tab").forEach((el, i) => {
+        el.classList.toggle("active", i + 1 === day);
+      });
+      document.querySelectorAll(".tab-panel").forEach((el, i) => {
+        el.classList.toggle("active", i + 1 === day);
+      });
+    }
+
+    function toggleDone(day) {
+      const key = `rania_day_done_${day}`;
+      const current = localStorage.getItem(key) === "1";
+      localStorage.setItem(key, current ? "0" : "1");
+      document.getElementById(`check-${day}`).classList.toggle("done", !current);
+    }
+
+    function loadSavedProgress() {
+      [1, 2, 3].forEach(d => {
+        if (localStorage.getItem(`rania_day_done_${d}`) === "1") {
+          document.getElementById(`check-${d}`).classList.add("done");
+        }
+      });
+      const juknis = localStorage.getItem("rania_juknis_notes");
+      if (juknis !== null) document.getElementById("juknisInput").value = juknis;
+
+      [1, 2, 3, 4].forEach(i => {
+        const val = localStorage.getItem(`rania_score_${i}`);
+        if (val !== null) document.getElementById(`sc${i}`).value = val;
+      });
+      const notes = localStorage.getItem("rania_coach_notes");
+      if (notes !== null) document.getElementById("coachNotes").value = notes;
+      updateScore();
+    }
+
+    function toggleJuknis() {
+      const box = document.getElementById("juknisBox");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+    }
+
+    document.getElementById("juknisInput").addEventListener("input", (e) => {
+      localStorage.setItem("rania_juknis_notes", e.target.value);
+    });
+
+    document.getElementById("coachNotes").addEventListener("input", (e) => {
+      localStorage.setItem("rania_coach_notes", e.target.value);
+    });
+
+    // ================= TELEPROMPTER =================
+    let tpRunning = false;
+    let tpInterval = null;
+    let tpSeconds = 0;
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${m}:${s}`;
+    }
+
+    function toggleTeleprompter() {
+      const btn = document.getElementById("tpPlayBtn");
+      if (tpRunning) {
+        clearInterval(tpInterval);
+        tpRunning = false;
+        btn.textContent = "Lanjutkan";
+      } else {
+        tpRunning = true;
+        btn.textContent = "Jeda";
+        const box = document.getElementById("tpBox");
+        let tickCount = 0;
+        tpInterval = setInterval(() => {
+          const speed = parseInt(document.getElementById("tpSpeed").value, 10);
+          box.scrollTop += speed / 20;
+          tickCount++;
+          if (tickCount % 20 === 0) {
+            tpSeconds++;
+            document.getElementById("tpTimer").textContent = formatTime(tpSeconds);
+          }
+        }, 50);
+      }
+    }
+
+    function resetTeleprompter() {
+      clearInterval(tpInterval);
+      tpRunning = false;
+      tpSeconds = 0;
+      document.getElementById("tpBox").scrollTop = 0;
+      document.getElementById("tpTimer").textContent = "00:00";
+      document.getElementById("tpPlayBtn").textContent = "Mulai Jalan";
+    }
+
+    function jumpToSection(secId) {
+      const target = document.getElementById(`tp-sec-${secId}`);
+      const box = document.getElementById("tpBox");
+      if (target && box) {
+        box.scrollTop = target.offsetTop - 20;
+      }
+    }
+
+    function updateTpSpeed() {
+      const val = document.getElementById("tpSpeed").value;
+      document.getElementById("speedVal").textContent = `${val} px/dtk`;
+    }
+
+    function updateTpFont() {
+      const val = document.getElementById("tpFontSize").value;
+      document.getElementById("fontVal").textContent = `${val} px`;
+      document.getElementById("tpText").style.fontSize = `${val}px`;
+    }
+
+    // ================= VOICE RECORDER =================
+    let mediaRecorder = null;
+    let audioChunks = [];
+    let recCount = 0;
+
+    async function startRecording() {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        document.getElementById("recStatus").textContent = "Browser tidak mendukung mikrofon.";
+        return;
+      }
+      try {
+        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+        mediaRecorder = new MediaRecorder(stream);
+        audioChunks = [];
+        mediaRecorder.ondataavailable = (e) => {
+          if (e.data.size > 0) audioChunks.push(e.data);
+        };
+        mediaRecorder.onstop = () => {
+          const blob = new Blob(audioChunks, { type: "audio/webm" });
+          const url = URL.createObjectURL(blob);
+          recCount++;
+          const list = document.getElementById("recordingsList");
+          const item = document.createElement("div");
+          item.className = "recording-item";
+          item.innerHTML = `
+            <div style="display:flex; justify-content:space-between; font-size:12.5px; font-weight:700;">
+              <span>Rekaman Latihan #${recCount}</span>
+              <a href="${url}" download="Latihan_Rania_${recCount}.webm" style="color:var(--emerald-dark); text-decoration:none;">Unduh Audio</a>
+            </div>
+            <audio controls src="${url}"></audio>
+          `;
+          list.prepend(item);
+          stream.getTracks().forEach(t => t.stop());
+        };
+        mediaRecorder.start();
+        document.getElementById("recStartBtn").disabled = true;
+        document.getElementById("recStopBtn").disabled = false;
+        document.getElementById("recStatus").textContent = "Sedang merekam...";
+        document.getElementById("recStatus").style.color = "var(--red)";
+      } catch (err) {
+        document.getElementById("recStatus").textContent = "Izin mikrofon ditolak atau tidak tersedia.";
+      }
+    }
+
+    function stopRecording() {
+      if (mediaRecorder && mediaRecorder.state !== "inactive") {
+        mediaRecorder.stop();
+      }
+      document.getElementById("recStartBtn").disabled = false;
+      document.getElementById("recStopBtn").disabled = true;
+      document.getElementById("recStatus").textContent = "Rekaman tersimpan di bawah.";
+      document.getElementById("recStatus").style.color = "var(--emerald-dark)";
+    }
+
+    // ================= DAY 3: STAGE TIMER & WEBCAM =================
+    let stageRemaining = 240;
+    let stageInterval = null;
+    let stageRunning = false;
+
+    function renderStageClock() {
+      const clock = document.getElementById("stageClock");
+      const pill = document.getElementById("stageStatusPill");
+      const absSec = Math.abs(stageRemaining);
+      const prefix = stageRemaining < 0 ? "-" : "";
+      clock.textContent = prefix + formatTime(absSec);
+
+      clock.classList.remove("warn", "over");
+      if (stageRemaining <= 0) {
+        clock.classList.add("over");
+        pill.textContent = "WAKTU HABIS • SEGERA TUTUP";
+        pill.className = "pill";
+        pill.style.background = "var(--red-soft)";
+        pill.style.color = "var(--red)";
+      } else if (stageRemaining <= 30) {
+        clock.classList.add("warn");
+        pill.textContent = "30 DETIK TERAKHIR • MASUK CLOSING";
+        pill.className = "pill amber";
+      } else {
+        pill.textContent = stageRunning ? "SEDANG BERPIDATO • TEMPO AMAN" : "SIAP MULAI • TARGET 04:00";
+        pill.className = "pill emerald";
+        pill.style.background = "";
+        pill.style.color = "";
+      }
+    }
+
+    function toggleStageTimer() {
+      const btn = document.getElementById("stageBtn");
+      if (stageRunning) {
+        clearInterval(stageInterval);
+        stageRunning = false;
+        btn.textContent = "Lanjutkan";
+      } else {
+        stageRunning = true;
+        btn.textContent = "Jeda";
+        stageInterval = setInterval(() => {
+          stageRemaining--;
+          renderStageClock();
+        }, 1000);
+      }
+      renderStageClock();
+    }
+
+    function resetStageTimer() {
+      clearInterval(stageInterval);
+      stageRunning = false;
+      stageRemaining = 240;
+      document.getElementById("stageBtn").textContent = "Mulai Pidato";
+      renderStageClock();
+    }
+
+    let camStream = null;
+    async function toggleWebcam() {
+      const video = document.getElementById("webcamVideo");
+      const placeholder = document.getElementById("camPlaceholder");
+      const btn = document.getElementById("camBtn");
+      if (camStream) {
+        camStream.getTracks().forEach(t => t.stop());
+        camStream = null;
+        video.style.display = "none";
+        placeholder.style.display = "block";
+        btn.textContent = "Nyalakan Kamera";
+        return;
+      }
+      try {
+        camStream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        video.srcObject = camStream;
+        video.style.display = "block";
+        placeholder.style.display = "none";
+        btn.textContent = "Matikan Kamera";
+      } catch (err) {
+        placeholder.textContent = "Kamera tidak dapat diakses. Pastikan izin kamera diaktifkan di browser.";
+      }
+    }
+
+    // ================= SCORECARD =================
+    function updateScore() {
+      let total = 0;
+      [1, 2, 3, 4].forEach(i => {
+        const val = parseInt(document.getElementById(`sc${i}`).value, 10);
+        document.getElementById(`sc${i}Val`).textContent = `${val} / 10`;
+        localStorage.setItem(`rania_score_${i}`, val);
+        total += val;
+      });
+      document.getElementById("totalScore").textContent = `${total} / 40`;
+    }
+
+    // ================= INIT =================
+    renderVocab();
+    renderScript();
+    renderTeleprompter();
+    renderQA();
+    loadSavedProgress();
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.getVoices();
+    }
+  </script>
+</body>
+</html>
