@@ -383,6 +383,55 @@
       border-radius: 8px;
     }
 
+    .audio-player-bar {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .audio-player-bar.global {
+      background: var(--emerald-soft);
+      border-color: var(--emerald-border);
+      margin-bottom: 16px;
+    }
+
+    .audio-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--emerald-dark);
+      margin-right: 4px;
+    }
+
+    .audio-time {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--navy);
+      min-width: 90px;
+      text-align: center;
+    }
+
+    .audio-slider {
+      flex: 1;
+      min-width: 150px;
+      accent-color: var(--emerald);
+      cursor: pointer;
+    }
+
+    .audio-preview {
+      width: 100%;
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     .para-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -755,15 +804,25 @@
         <div class="card-header">
           <div>
             <div class="card-title">Naskah Bilingual Final (Inggris & Terjemahan Indonesia)</div>
-            <div class="card-subtitle">Klik tombol "Dengar" di tiap bagian untuk menyimak intonasi dan jeda.</div>
+            <div class="card-subtitle">Gunakan tombol Play, Pause, Stop, dan geser slider detik untuk mendengarkan keseluruhan atau per bagian.</div>
           </div>
           <div class="controls-row">
             <button class="btn btn-sm" id="btnToggleId" onclick="toggleIdColumn()">Sembunyikan Indonesia</button>
             <button class="btn btn-sm" id="btnToggleCues" onclick="toggleCues()">Sembunyikan Penanda Jeda</button>
-            <button class="btn btn-sm btn-primary" onclick="speakAll()">Putar Semua Naskah</button>
-            <button class="btn btn-sm" onclick="stopSpeech()">Stop Audio</button>
           </div>
         </div>
+
+        <!-- Global Audio Player (Keseluruhan Naskah) -->
+        <div class="audio-player-bar global" id="player-all">
+          <span class="audio-label">Putar Keseluruhan:</span>
+          <button class="btn btn-sm btn-primary" id="play-all" onclick="playScope('all')">Play</button>
+          <button class="btn btn-sm" id="pause-all" onclick="pauseScope('all')" disabled>Pause</button>
+          <button class="btn btn-sm" id="stop-all" onclick="stopScope('all')" disabled>Stop</button>
+          <input type="range" class="audio-slider" id="slider-all" min="0" max="240" value="0" oninput="seekScope('all', this.value)" />
+          <span class="audio-time" id="time-all">00:00 / 04:00</span>
+          <div class="audio-preview" id="preview-all">Geser slider untuk memilih detik mulai, lalu tekan Play.</div>
+        </div>
+
         <div id="scriptContainer"></div>
       </div>
     </section>
@@ -1143,11 +1202,20 @@
 
     function renderScript() {
       const container = document.getElementById("scriptContainer");
-      container.innerHTML = speechSections.map(sec => `
+      container.innerHTML = speechSections.map(sec => {
+        const key = `sec-${sec.id}`;
+        return `
         <div class="script-section">
           <div class="section-head">
             <span class="section-tag">${sec.title}</span>
-            <button class="btn btn-sm" onclick="speakSection(${sec.id})">Dengar Bagian Ini</button>
+          </div>
+          <div class="audio-player-bar" id="player-${key}">
+            <button class="btn btn-sm btn-primary" id="play-${key}" onclick="playScope('${key}')">Play</button>
+            <button class="btn btn-sm" id="pause-${key}" onclick="pauseScope('${key}')" disabled>Pause</button>
+            <button class="btn btn-sm" id="stop-${key}" onclick="stopScope('${key}')" disabled>Stop</button>
+            <input type="range" class="audio-slider" id="slider-${key}" min="0" max="60" value="0" oninput="seekScope('${key}', this.value)" />
+            <span class="audio-time" id="time-${key}">00:00 / 00:00</span>
+            <div class="audio-preview" id="preview-${key}">Siap diputar.</div>
           </div>
           ${sec.paragraphs.map(p => `
             <div class="para-row">
@@ -1156,7 +1224,9 @@
             </div>
           `).join("")}
         </div>
-      `).join("");
+      `;
+      }).join("");
+      initAudioScopes();
     }
 
     function renderTeleprompter() {
@@ -1188,12 +1258,220 @@
       document.getElementById(`qa-prep-${idx}`).classList.toggle("open");
     }
 
-    // ================= TTS AUDIO =================
+    // ================= TTS AUDIO PLAYER (PLAY / PAUSE / STOP / SEEK) =================
+    const audioScopes = {};
+    let activeScope = null;
+    let audioTickInterval = null;
+    let playbackEpoch = 0;
+
+    function buildChunks(fullText, rate) {
+      const sentences = fullText.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean);
+      const wps = 2.15 * rate;
+      let cursor = 0;
+      const chunks = sentences.map(text => {
+        const words = Math.max(1, text.split(/\s+/).length);
+        const dur = Math.max(1.2, words / wps);
+        const chunk = { text, startSec: cursor, endSec: cursor + dur };
+        cursor += dur;
+        return chunk;
+      });
+      return { chunks, totalSec: Math.max(1, Math.round(cursor)) };
+    }
+
+    function getScopeText(key) {
+      if (key === "all") {
+        return speechSections.map(s => s.paragraphs.map(p => p.en).join(" ")).join(" ");
+      }
+      const secId = parseInt(key.replace("sec-", ""), 10);
+      const sec = speechSections.find(s => s.id === secId);
+      return sec ? sec.paragraphs.map(p => p.en).join(" ") : "";
+    }
+
+    function initAudioScopes() {
+      const rate = parseFloat(document.getElementById("ttsRate").value || "0.95");
+      const keys = ["all", ...speechSections.map(s => `sec-${s.id}`)];
+      keys.forEach(key => {
+        const prev = audioScopes[key];
+        const ratio = prev && prev.totalSec > 0 ? prev.currentSec / prev.totalSec : 0;
+        const { chunks, totalSec } = buildChunks(getScopeText(key), rate);
+        audioScopes[key] = {
+          chunks,
+          totalSec,
+          currentSec: Math.min(totalSec, Math.round(ratio * totalSec)),
+          status: "idle",
+          chunkIdx: 0,
+          seekedWhilePaused: false
+        };
+        updateScopeUI(key);
+      });
+    }
+
+    function findChunkAtSec(scope, sec) {
+      for (let i = 0; i < scope.chunks.length; i++) {
+        if (sec < scope.chunks[i].endSec) return i;
+      }
+      return Math.max(0, scope.chunks.length - 1);
+    }
+
+    function updateScopeUI(key) {
+      const scope = audioScopes[key];
+      if (!scope) return;
+      const slider = document.getElementById(`slider-${key}`);
+      const timeEl = document.getElementById(`time-${key}`);
+      const playBtn = document.getElementById(`play-${key}`);
+      const pauseBtn = document.getElementById(`pause-${key}`);
+      const stopBtn = document.getElementById(`stop-${key}`);
+      const previewEl = document.getElementById(`preview-${key}`);
+      if (!slider) return;
+
+      slider.max = scope.totalSec;
+      slider.value = Math.min(scope.totalSec, Math.round(scope.currentSec));
+      timeEl.textContent = `${formatTime(Math.round(scope.currentSec))} / ${formatTime(scope.totalSec)}`;
+
+      const isPlaying = scope.status === "playing";
+      const isPaused = scope.status === "paused";
+      playBtn.disabled = isPlaying;
+      playBtn.textContent = isPaused ? "Lanjut" : "Play";
+      pauseBtn.disabled = !isPlaying;
+      stopBtn.disabled = scope.status === "idle" && Math.round(scope.currentSec) === 0;
+
+      const idx = findChunkAtSec(scope, scope.currentSec);
+      if (scope.chunks[idx]) {
+        previewEl.textContent = `${isPlaying ? "Sedang diputar: " : isPaused ? "Dijeda di: " : "Posisi: "}"${scope.chunks[idx].text}"`;
+      }
+    }
+
+    function startAudioTick(key, chunk) {
+      clearInterval(audioTickInterval);
+      const scope = audioScopes[key];
+      audioTickInterval = setInterval(() => {
+        if (activeScope !== key || scope.status !== "playing") return;
+        scope.currentSec = Math.min(chunk.endSec, scope.currentSec + 0.25);
+        updateScopeUI(key);
+      }, 250);
+    }
+
+    function speakChunk(key, idx, epoch) {
+      const scope = audioScopes[key];
+      if (!scope || epoch !== playbackEpoch || activeScope !== key || scope.status !== "playing") return;
+      if (idx >= scope.chunks.length) {
+        stopScope(key);
+        return;
+      }
+
+      const chunk = scope.chunks[idx];
+      scope.chunkIdx = idx;
+      scope.currentSec = chunk.startSec;
+      updateScopeUI(key);
+
+      const utter = new SpeechSynthesisUtterance(chunk.text);
+      utter.lang = "en-US";
+      utter.rate = parseFloat(document.getElementById("ttsRate").value || "0.95");
+      const voices = window.speechSynthesis.getVoices();
+      const enVoice = voices.find(v => v.lang.startsWith("en-US")) || voices.find(v => v.lang.startsWith("en"));
+      if (enVoice) utter.voice = enVoice;
+
+      utter.onstart = () => {
+        if (epoch !== playbackEpoch) return;
+        startAudioTick(key, chunk);
+      };
+      utter.onend = () => {
+        clearInterval(audioTickInterval);
+        if (epoch !== playbackEpoch || activeScope !== key || scope.status !== "playing") return;
+        speakChunk(key, idx + 1, epoch);
+      };
+      utter.onerror = () => {
+        clearInterval(audioTickInterval);
+      };
+
+      window.speechSynthesis.speak(utter);
+    }
+
+    function playScope(key) {
+      if (!("speechSynthesis" in window)) {
+        alert("Browser ini belum mendukung fitur suara otomatis (Text-to-Speech).");
+        return;
+      }
+      const scope = audioScopes[key];
+      if (!scope) return;
+
+      if (activeScope && activeScope !== key) {
+        stopScope(activeScope);
+      }
+
+      if (activeScope === key && scope.status === "paused" && !scope.seekedWhilePaused && window.speechSynthesis.paused) {
+        scope.status = "playing";
+        window.speechSynthesis.resume();
+        const chunk = scope.chunks[scope.chunkIdx] || scope.chunks[0];
+        if (chunk) startAudioTick(key, chunk);
+        updateScopeUI(key);
+        return;
+      }
+
+      playbackEpoch++;
+      window.speechSynthesis.cancel();
+      clearInterval(audioTickInterval);
+
+      activeScope = key;
+      scope.status = "playing";
+      scope.seekedWhilePaused = false;
+      if (scope.currentSec >= scope.totalSec) scope.currentSec = 0;
+
+      const startIdx = findChunkAtSec(scope, scope.currentSec);
+      speakChunk(key, startIdx, playbackEpoch);
+    }
+
+    function pauseScope(key) {
+      const scope = audioScopes[key];
+      if (!scope || activeScope !== key || scope.status !== "playing") return;
+      scope.status = "paused";
+      clearInterval(audioTickInterval);
+      window.speechSynthesis.pause();
+      updateScopeUI(key);
+    }
+
+    function stopScope(key) {
+      const scope = audioScopes[key];
+      if (!scope) return;
+      if (activeScope === key) {
+        playbackEpoch++;
+        window.speechSynthesis.cancel();
+        clearInterval(audioTickInterval);
+        activeScope = null;
+      }
+      scope.status = "idle";
+      scope.currentSec = 0;
+      scope.chunkIdx = 0;
+      scope.seekedWhilePaused = false;
+      updateScopeUI(key);
+    }
+
+    function seekScope(key, secVal) {
+      const scope = audioScopes[key];
+      if (!scope) return;
+      scope.currentSec = Math.max(0, Math.min(scope.totalSec, parseFloat(secVal)));
+      if (activeScope === key && scope.status === "playing") {
+        playbackEpoch++;
+        window.speechSynthesis.cancel();
+        clearInterval(audioTickInterval);
+        const startIdx = findChunkAtSec(scope, scope.currentSec);
+        speakChunk(key, startIdx, playbackEpoch);
+      } else if (activeScope === key && scope.status === "paused") {
+        scope.seekedWhilePaused = true;
+        playbackEpoch++;
+        window.speechSynthesis.cancel();
+        clearInterval(audioTickInterval);
+      }
+      updateScopeUI(key);
+    }
+
     function speakText(text) {
       if (!("speechSynthesis" in window)) {
         alert("Browser ini belum mendukung fitur suara otomatis (Text-to-Speech).");
         return;
       }
+      if (activeScope) stopScope(activeScope);
+      playbackEpoch++;
       window.speechSynthesis.cancel();
       const utter = new SpeechSynthesisUtterance(text);
       utter.lang = "en-US";
@@ -1204,20 +1482,17 @@
       window.speechSynthesis.speak(utter);
     }
 
-    function speakSection(secId) {
-      const sec = speechSections.find(s => s.id === secId);
-      if (!sec) return;
-      speakText(sec.paragraphs.map(p => p.en).join(" "));
-    }
-
-    function speakAll() {
-      const full = speechSections.map(s => s.paragraphs.map(p => p.en).join(" ")).join(" ");
-      speakText(full);
-    }
-
-    function stopSpeech() {
-      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-    }
+    document.getElementById("ttsRate").addEventListener("change", () => {
+      const playingKey = activeScope && audioScopes[activeScope]?.status === "playing" ? activeScope : null;
+      if (activeScope) {
+        playbackEpoch++;
+        window.speechSynthesis.cancel();
+        clearInterval(audioTickInterval);
+        if (audioScopes[activeScope]) audioScopes[activeScope].status = "idle";
+      }
+      initAudioScopes();
+      if (playingKey) playScope(playingKey);
+    });
 
     // ================= TOGGLES & TABS =================
     let showId = true;
