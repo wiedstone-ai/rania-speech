@@ -818,7 +818,7 @@
           <button class="btn btn-sm btn-primary" id="play-all" onclick="playScope('all')">Play</button>
           <button class="btn btn-sm" id="pause-all" onclick="pauseScope('all')" disabled>Pause</button>
           <button class="btn btn-sm" id="stop-all" onclick="stopScope('all')" disabled>Stop</button>
-          <input type="range" class="audio-slider" id="slider-all" min="0" max="240" value="0" oninput="seekScope('all', this.value)" />
+          <input type="range" class="audio-slider" id="slider-all" min="0" max="240" value="0" oninput="previewSeekScope('all', this.value)" onchange="commitSeekScope('all', this.value)" />
           <span class="audio-time" id="time-all">00:00 / 04:00</span>
           <div class="audio-preview" id="preview-all">Geser slider untuk memilih detik mulai, lalu tekan Play.</div>
         </div>
@@ -1213,7 +1213,7 @@
             <button class="btn btn-sm btn-primary" id="play-${key}" onclick="playScope('${key}')">Play</button>
             <button class="btn btn-sm" id="pause-${key}" onclick="pauseScope('${key}')" disabled>Pause</button>
             <button class="btn btn-sm" id="stop-${key}" onclick="stopScope('${key}')" disabled>Stop</button>
-            <input type="range" class="audio-slider" id="slider-${key}" min="0" max="60" value="0" oninput="seekScope('${key}', this.value)" />
+            <input type="range" class="audio-slider" id="slider-${key}" min="0" max="60" value="0" oninput="previewSeekScope('${key}', this.value)" onchange="commitSeekScope('${key}', this.value)" />
             <span class="audio-time" id="time-${key}">00:00 / 00:00</span>
             <div class="audio-preview" id="preview-${key}">Siap diputar.</div>
           </div>
@@ -1263,6 +1263,16 @@
     let activeScope = null;
     let audioTickInterval = null;
     let playbackEpoch = 0;
+    let speakDelayTimer = null;
+    window._activeUtterance = null;
+
+    function resetSynth() {
+      if (!("speechSynthesis" in window)) return;
+      if (window.speechSynthesis.paused) {
+        window.speechSynthesis.resume();
+      }
+      window.speechSynthesis.cancel();
+    }
 
     function buildChunks(fullText, rate) {
       const sentences = fullText.split(/(?<=[.!?])\s+/).map(s => s.trim()).filter(Boolean);
@@ -1384,7 +1394,24 @@
         clearInterval(audioTickInterval);
       };
 
+      window._activeUtterance = utter;
       window.speechSynthesis.speak(utter);
+    }
+
+    function scheduleSpeakFromCurrent(key) {
+      const scope = audioScopes[key];
+      if (!scope) return;
+      playbackEpoch++;
+      const epoch = playbackEpoch;
+      clearTimeout(speakDelayTimer);
+      clearInterval(audioTickInterval);
+      resetSynth();
+
+      speakDelayTimer = setTimeout(() => {
+        if (epoch !== playbackEpoch || activeScope !== key || scope.status !== "playing") return;
+        const startIdx = findChunkAtSec(scope, scope.currentSec);
+        speakChunk(key, startIdx, epoch);
+      }, 75);
     }
 
     function playScope(key) {
@@ -1399,34 +1426,21 @@
         stopScope(activeScope);
       }
 
-      if (activeScope === key && scope.status === "paused" && !scope.seekedWhilePaused && window.speechSynthesis.paused) {
-        scope.status = "playing";
-        window.speechSynthesis.resume();
-        const chunk = scope.chunks[scope.chunkIdx] || scope.chunks[0];
-        if (chunk) startAudioTick(key, chunk);
-        updateScopeUI(key);
-        return;
-      }
-
-      playbackEpoch++;
-      window.speechSynthesis.cancel();
-      clearInterval(audioTickInterval);
-
       activeScope = key;
       scope.status = "playing";
-      scope.seekedWhilePaused = false;
       if (scope.currentSec >= scope.totalSec) scope.currentSec = 0;
-
-      const startIdx = findChunkAtSec(scope, scope.currentSec);
-      speakChunk(key, startIdx, playbackEpoch);
+      updateScopeUI(key);
+      scheduleSpeakFromCurrent(key);
     }
 
     function pauseScope(key) {
       const scope = audioScopes[key];
       if (!scope || activeScope !== key || scope.status !== "playing") return;
-      scope.status = "paused";
+      playbackEpoch++;
+      clearTimeout(speakDelayTimer);
       clearInterval(audioTickInterval);
-      window.speechSynthesis.pause();
+      resetSynth();
+      scope.status = "paused";
       updateScopeUI(key);
     }
 
@@ -1435,32 +1449,30 @@
       if (!scope) return;
       if (activeScope === key) {
         playbackEpoch++;
-        window.speechSynthesis.cancel();
+        clearTimeout(speakDelayTimer);
         clearInterval(audioTickInterval);
+        resetSynth();
         activeScope = null;
       }
       scope.status = "idle";
       scope.currentSec = 0;
       scope.chunkIdx = 0;
-      scope.seekedWhilePaused = false;
       updateScopeUI(key);
     }
 
-    function seekScope(key, secVal) {
+    function previewSeekScope(key, secVal) {
+      const scope = audioScopes[key];
+      if (!scope) return;
+      scope.currentSec = Math.max(0, Math.min(scope.totalSec, parseFloat(secVal)));
+      updateScopeUI(key);
+    }
+
+    function commitSeekScope(key, secVal) {
       const scope = audioScopes[key];
       if (!scope) return;
       scope.currentSec = Math.max(0, Math.min(scope.totalSec, parseFloat(secVal)));
       if (activeScope === key && scope.status === "playing") {
-        playbackEpoch++;
-        window.speechSynthesis.cancel();
-        clearInterval(audioTickInterval);
-        const startIdx = findChunkAtSec(scope, scope.currentSec);
-        speakChunk(key, startIdx, playbackEpoch);
-      } else if (activeScope === key && scope.status === "paused") {
-        scope.seekedWhilePaused = true;
-        playbackEpoch++;
-        window.speechSynthesis.cancel();
-        clearInterval(audioTickInterval);
+        scheduleSpeakFromCurrent(key);
       }
       updateScopeUI(key);
     }
@@ -1472,14 +1484,18 @@
       }
       if (activeScope) stopScope(activeScope);
       playbackEpoch++;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "en-US";
-      utter.rate = parseFloat(document.getElementById("ttsRate").value || "0.95");
-      const voices = window.speechSynthesis.getVoices();
-      const enVoice = voices.find(v => v.lang.startsWith("en-US")) || voices.find(v => v.lang.startsWith("en"));
-      if (enVoice) utter.voice = enVoice;
-      window.speechSynthesis.speak(utter);
+      clearTimeout(speakDelayTimer);
+      resetSynth();
+      speakDelayTimer = setTimeout(() => {
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = "en-US";
+        utter.rate = parseFloat(document.getElementById("ttsRate").value || "0.95");
+        const voices = window.speechSynthesis.getVoices();
+        const enVoice = voices.find(v => v.lang.startsWith("en-US")) || voices.find(v => v.lang.startsWith("en"));
+        if (enVoice) utter.voice = enVoice;
+        window._activeUtterance = utter;
+        window.speechSynthesis.speak(utter);
+      }, 75);
     }
 
     document.getElementById("ttsRate").addEventListener("change", () => {
